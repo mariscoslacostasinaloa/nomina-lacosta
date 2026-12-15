@@ -1,0 +1,21 @@
+MARISCOS LA COSTA SINALOA - SISTEMA DE HORAS Y NÓMINA (PWA + FIREBASE)
+======================================================================
+
+ARCHIVOS INCLUIDOS EN ESTE PAQUETE:
+1. index.html            -> Aplicación principal ultrarrápida optimizada para iPhone
+2. manifest.json         -> Configuración de Web App instalable a pantalla completa
+3. sw.js                 -> Caché instantáneo para abrir sin esperas ni barras
+4. apple-touch-icon.png  -> Ícono oficial 180x180 para pantalla de inicio de iPhone
+5. icon-192.png / 512    -> Íconos de alta resolución PWA
+6. firestore.rules       -> Reglas de seguridad para Firebase Firestore
+7. firebase.json         -> Configuración opcional por si usas Firebase Hosting
+
+PIN INICIAL DE DUEÑO: 1234 (Puedes cambiarlo en la pestaña "Empleados y Nube").
+
+PASOS RÁPIDOS DE PUBLICACIÓN (GRATIS):
+1. Sube estos archivos a un repositorio en tu cuenta de GitHub y activa Settings -> Pages.
+2. Crea un proyecto gratuito (Plan Spark) en https://console.firebase.google.com:
+   - Activa Authentication -> Sign-in method -> Correo electrónico/contraseña (crea tu usuario).
+   - Activa Firestore Database -> Crear base de datos -> En la pestaña "Reglas" pega el contenido de firestore.rules y pulsa Publicar.
+   - En Configuración del proyecto -> Tus apps -> Web (</>), copia el bloque firebaseConfig y pégalo dentro de la pestaña "Empleados y Nube" de tu app.
+3. Abre tu enlace en Safari desde tu iPhone -> Compartir -> Agregar a pantalla de inicio.

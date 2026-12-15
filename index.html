@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Mariscos La Costa Sinaloa · Nómina</title>
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nómina LCS" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #f2f6f5;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #0f766e;
+      --brand-dark: #0d5c56;
+      --brand-soft: #e6f5f3;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --amber-border: #fcd34d;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --radius: 16px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: calc(88px + var(--safe-bottom));
+    }
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, #0d4a44 0%, #0f766e 100%);
+      color: #fff;
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    }
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .biz-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a7f3d0;
+    }
+    .biz-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 1px 0 0;
+      letter-spacing: -0.02em;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.13);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .pill-btn.owner-on {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+    .pill-btn.cloud-ok {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: rgba(167, 243, 208, 0.55);
+    }
+    /* Week Selector Bar */
+    .week-card {
+      background: var(--card);
+      margin: 10px 12px 8px;
+      padding: 11px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    }
+    .week-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .week-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      margin-bottom: 3px;
+    }
+    .week-dates {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .week-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .week-nav {
+      display: flex;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .btn-sm {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 8px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-sm:active { transform: scale(0.98); }
+    .btn-sm.primary {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .btn-sm.danger-soft {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: #fecaca;
+      flex: 0 0 auto;
+    }
+    /* 7-Day Strip */
+    .day-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin: 0 12px 10px;
+    }
+    .day-tab {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 7px 2px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.1s ease;
+    }
+    .day-tab .d-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .day-tab .d-num {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .day-tab .d-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      margin-top: 2px;
+    }
+    .day-tab .d-dot.ok { background: var(--green); }
+    .day-tab .d-dot.pend { background: #f59e0b; }
+    .day-tab.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      box-shadow: 0 3px 8px rgba(15, 118, 110, 0.25);
+    }
+    .day-tab.active .d-name,
+    .day-tab.active .d-num {
+      color: #fff;
+    }
+    .day-tab.active .d-dot.none { background: rgba(255,255,255,0.4); }
+    .day-tab.active .d-dot.ok { background: #6ee7b7; }
+    .day-tab.active .d-dot.pend { background: #fde047; }
+
+    /* Day Action Header */
+    .day-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 14px 8px;
+      gap: 8px;
+    }
+    .day-bar-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .day-bar-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .group-out-btn {
+      border: 1px solid var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Employee Shift Card */
+    .emp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 0 12px;
+    }
+    .emp-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 12px;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.03);
+    }
+    .emp-card.has-pending {
+      border-color: var(--amber-border);
+    }
+    .emp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .emp-name {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .emp-role {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .status-chip {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-chip.ok { background: var(--green-soft); color: #065f46; }
+    .status-chip.pend { background: var(--amber-soft); color: #92400e; }
+    .status-chip.empty { background: #f1f5f9; color: var(--muted); }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .time-box {
+      border: 1.5px solid var(--line);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: transform 0.08s ease;
+    }
+    .time-box:active { transform: scale(0.98); }
+    .time-box .t-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .time-box .t-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .time-box.set {
+      background: #fff;
+      border-color: #cbd5e1;
+    }
+    .time-box.empty .t-val {
+      color: var(--brand);
+      font-size: 15px;
+    }
+    .time-box.pending-out {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      border-style: dashed;
+    }
+    .time-box.pending-out .t-val {
+      color: #b45309;
+      font-size: 15px;
+    }
+
+    .emp-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12.5px;
+      gap: 6px;
+    }
+    .break-pill {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .break-pill.active {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    .wk-accum {
+      color: var(--muted);
+      font-weight: 600;
+      text-align: right;
+    }
+    .wk-accum strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .wk-pay {
+      color: var(--brand);
+      font-weight: 800;
+      margin-left: 5px;
+    }
+
+    /* Generic Section Cards */
+    .section-wrap {
+      padding: 4px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 14px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .summary-kpi {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .kpi-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .kpi-box.highlight {
+      background: var(--brand-soft);
+      border-color: #99f6e4;
+    }
+    .kpi-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .kpi-box.highlight .kpi-val { color: var(--brand-dark); }
+
+    .warn-box {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .warn-chip {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 4px 4px 0 0;
+      cursor: pointer;
+    }
+
+    .mini-days {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 8px 0;
+    }
+    .mini-d {
+      font-size: 11px;
+      padding: 3px 6px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .mini-d.pend { background: var(--amber-soft); color: #92400e; }
+
+    .adj-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .field-lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .inp {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn-block {
+      width: 100%;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .btn-block.secondary {
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 35;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 6px 12px calc(8px + var(--safe-bottom));
+    }
+    .bottom-nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-item .nav-ico { font-size: 18px; line-height: 1; }
+    .nav-item.active {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 800;
+    }
+
+    /* Bottom Sheet Modal (Time Picker & Dialogs) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .backdrop.open { display: flex; }
+    .sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 22px 22px 0 0;
+      padding: 16px 16px calc(20px + var(--safe-bottom));
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 -8px 30px rgba(15,23,42,0.18);
+    }
+    .sheet-handle {
+      width: 40px; height: 4px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      margin: 0 auto 12px;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sheet-title { font-size: 17px; font-weight: 800; }
+    .close-x {
+      border: none;
+      background: #f1f5f9;
+      color: var(--ink);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .preset-chip {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 11px 6px;
+      border-radius: 11px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .preset-chip:active, .preset-chip.selected {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+    .now-btn {
+      width: 100%;
+      border: 1.5px solid var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .custom-time-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px;
+      margin-bottom: 12px;
+    }
+    .custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ampm-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 10px;
+    }
+    .ampm-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ampm-btn.active {
+      background: #fff;
+      color: var(--brand-dark);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    /* Toast + Undo */
+    .toast {
+      position: fixed;
+      left: 14px; right: 14px;
+      bottom: calc(74px + var(--safe-bottom));
+      max-width: 512px;
+      margin: 0 auto;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 13px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 55;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(15,23,42,0.28);
+    }
+    .toast.show { display: flex; }
+    .undo-btn {
+      border: none;
+      background: #34d399;
+      color: #064e3b;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  /* =====================================================================
+     OPCIONAL: Si deseas dejar Firebase fijo en el código para no pegarlo
+     en la pantalla, reemplaza `null` por tu objeto firebaseConfig:
+     Ejemplo:
+     window.PRECONFIGURED_FIREBASE = {
+       apiKey: "...",
+       authDomain: "...",
+       projectId: "...",
+       storageBucket: "...",
+       messagingSenderId: "...",
+       appId: "..."
+     };
+     ===================================================================== */
+  window.PRECONFIGURED_FIREBASE = null;
+</script>
+
+<div class="app-shell">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div>
+        <div class="biz-tag">MARISCOS LA COSTA SINALOA</div>
+        <h1 class="biz-title">Horas y nómina</h1>
+      </div>
+      <div class="top-actions">
+        <button id="cloudBadgeBtn" class="pill-btn" onclick="switchTab('staff', true)">
+          <span id="cloudDot">☁️</span> <span id="cloudTxt">Local</span>
+        </button>
+        <button id="roleBtn" class="pill-btn owner-on" onclick="toggleOwnerMode()">
+          <span id="roleIcon">🔓</span> <span id="roleTxt">Dueño</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Week Selector (Shown on Hours & Summary tabs) -->
+  <section id="weekHeaderSection" class="week-card">
+    <div class="week-top">
+      <div>
+        <span id="weekStatusBadge" class="week-badge">SEMANA ACTUAL</span>
+        <div id="weekRangeTxt" class="week-dates">10/12/2026 — 16/12/2026</div>
+        <div id="weekSubTxt" class="week-sub">Jueves a miércoles</div>
+      </div>
+    </div>
+    <div class="week-nav">
+      <button class="btn-sm" onclick="stepWeek(-1)">← Anterior</button>
+      <button class="btn-sm" onclick="goCurrentWeek()">Semana actual</button>
+      <button class="btn-sm primary" onclick="createNewWeek()">+ Nueva semana</button>
+      <button id="deleteEmptyWeekBtn" class="btn-sm danger-soft" style="display:none;" onclick="deleteCurrentWeekIfEmpty()" title="Eliminar esta semana vacía">🗑</button>
+    </div>
+  </section>
+
+  <!-- TAB 1: REGISTRAR HORAS -->
+  <main id="tab-hours">
+    <div id="dayStrip" class="day-strip"></div>
+    <div class="day-bar">
+      <div>
+        <div id="selectedDayTitle" class="day-bar-title">Lunes 14/12/2026</div>
+        <div id="selectedDaySub" class="day-bar-sub">Toca Entrada o Salida · Guardado instantáneo</div>
+      </div>
+      <button id="groupOutBtn" class="group-out-btn" style="display:none;" onclick="openGroupOutPicker()">
+        Salida grupal
+      </button>
+    </div>
+    <div id="empShiftList" class="emp-list"></div>
+  </main>
+
+  <!-- TAB 2: RESUMEN SEMANAL -->
+  <main id="tab-summary" style="display:none;">
+    <div id="summaryContainer" class="section-wrap"></div>
+  </main>
+
+  <!-- TAB 3: EMPLEADOS Y NUBE -->
+  <main id="tab-staff" style="display:none;">
+    <div id="staffContainer" class="section-wrap"></div>
+  </main>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button id="nav-hours" class="nav-item active" onclick="switchTab('hours')">
+      <span class="nav-ico">⏱️</span>
+      <span>Registrar horas</span>
+    </button>
+    <button id="nav-summary" class="nav-item" onclick="switchTab('summary')">
+      <span class="nav-ico">💵</span>
+      <span>Resumen semanal</span>
+    </button>
+    <button id="nav-staff" class="nav-item" onclick="switchTab('staff')">
+      <span class="nav-ico">👥</span>
+      <span>Empleados y Nube</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Toast with Undo -->
+<div id="toastBar" class="toast">
+  <span id="toastMsg">Guardado</span>
+  <button id="toastUndoBtn" class="undo-btn" onclick="performUndo()">Deshacer</button>
+</div>
+
+<!-- Bottom Sheet Modal -->
+<div id="modalBackdrop" class="backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="sheet" id="modalContent"></div>
+</div>
+
+<script>
+/* =========================================================================
+   MOTOR DE DATOS LOCAL + SINCRONIZACIÓN EN TIEMPO REAL CON FIREBASE FIRESTORE
+   ========================================================================= */
+const STORAGE_KEY = 'mariscos_lcs_nomina_v2';
+const FB_CFG_KEY  = 'mariscos_lcs_fb_config_v2';
+const ROLE_KEY    = 'mariscos_lcs_owner_unlocked';
+
+const DAY_NAMES_SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const DAY_NAMES_FULL  = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+let isOwner = sessionStorage.getItem(ROLE_KEY) !== 'false'; // Inicia desbloqueado en primera prueba; respeta candado
+if (localStorage.getItem('mariscos_lcs_lock_default') === 'locked') {
+  isOwner = sessionStorage.getItem(ROLE_KEY) === 'true';
+}
+
+let activeTab = 'hours';
+let undoSnapshot = null;
+let toastTimer = null;
+
+// Initial Seed matching Mariscos La Costa Sinaloa screenshots (Week 10/12/2026 - 16/12/2026)
+function buildInitialSeed() {
+  const employees = [
+    { id: 'emp_marta',   name: 'Marta',        role: 'Ayudante',         rate: 10.00, hireDate: '2026-06-01', active: true },
+    { id: 'emp_leticia', name: 'Leticia sosa', role: 'General help',     rate: 10.50, hireDate: '2026-03-15', active: true },
+    { id: 'emp_miriam',  name: 'Miriam',       role: 'Cocina / General', rate: 12.00, hireDate: '2025-11-10', active: true },
+    { id: 'emp_dulce',   name: 'Dulce',        role: 'Ayudante',         rate: 10.00, hireDate: '2026-12-10', active: true }
+  ];
+
+  const weekId = '2026-12-10';
+  const week = {
+    id: weekId,
+    startDate: '2026-12-10',
+    endDate: '2026-12-16',
+    rates: {
+      emp_marta: 10.00,
+      emp_leticia: 10.50,
+      emp_miriam: 12.00,
+      emp_dulce: 10.00
+    },
+    shifts: {
+      '2026-12-10': {
+        emp_leticia: { inMin: 720, outMin: 1260, breakMin: 0 }, // 12:00 PM - 9:00 PM (9h)
+        emp_miriam:  { inMin: 660, outMin: 1260, breakMin: 0 }  // 11:00 AM - 9:00 PM (10h)
+      },
+      '2026-12-11': {
+        emp_leticia: { inMin: 720, outMin: 1290, breakMin: 0 }, // 12:00 PM - 9:30 PM (9h 30m)
+        emp_miriam:  { inMin: 660, outMin: 1260, breakMin: 0 }  // 11:00 AM - 9:00 PM (10h)
+      },
+      '2026-12-12': {
+        emp_marta:   { inMin: 720, outMin: 1260, breakMin: 0 }, // 12:00 PM - 9:00 PM (9h)
+        emp_leticia: { inMin: 690, outMin: 1260, breakMin: 0 }, // 11:30 AM - 9:00 PM (9h 30m)
+        emp_miriam:  { inMin: 660, outMin: 1275, breakMin: 0 }  // 11:00 AM - 9:15 PM (10h 15m)
+      },
+      '2026-12-13': {
+        emp_marta:   { inMin: 720, outMin: 1260, breakMin: 0 }, // 12:00 PM - 9:00 PM (9h) -> Total Marta: 18h 00m ($180.00)
+        emp_leticia: { inMin: 710, outMin: 1260, breakMin: 0 }, // 11:50 AM - 9:00 PM (9h 10m) -> Total Leticia: 37h 10m ($390.25)
+        emp_miriam:  { inMin: 660, outMin: 1275, breakMin: 0 }  // 11:00 AM - 9:15 PM (10h 15m) -> Total Miriam: 40h 30m ($486.00)
+      },
+      '2026-12-14': {
+        emp_marta:   { inMin: 720, outMin: null, breakMin: 0 }, // 12:00 PM - pendiente
+        emp_leticia: { inMin: 720, outMin: null, breakMin: 0 }, // 12:00 PM - pendiente
+        emp_miriam:  { inMin: 720, outMin: null, breakMin: 0 }, // 12:00 PM - pendiente
+        emp_dulce:   { inMin: 780, outMin: null, breakMin: 0 }  // 1:00 PM - pendiente
+      }
+    },
+    adjustments: {}
+  };
+
+  return {
+    settings: {
+      businessName: 'MARISCOS LA COSTA SINALOA',
+      ownerPin: '1234',
+      defaultLockOnLoad: false
+    },
+    employees,
+    weeksIndex: [{ id: weekId, startDate: '2026-12-10', endDate: '2026-12-16' }],
+    weeks: { [weekId]: week },
+    activeWeekId: weekId,
+    selectedDayIso: '2026-12-14'
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.employees && parsed.weeks && parsed.activeWeekId) {
+        return parsed;
+      }
+    }
+  } catch (e) { console.warn('Load state fallback:', e); }
+  const seed = buildInitialSeed();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+  return seed;
+}
+
+let state = loadState();
+
+// Check URL hash for shared Firebase config (#fb=base64)
+(function checkUrlFirebaseConfig() {
+  try {
+    if (location.hash && location.hash.startsWith('#fb=')) {
+      const b64 = location.hash.slice(4);
+      const jsonStr = atob(decodeURIComponent(b64));
+      const cfg = JSON.parse(jsonStr);
+      if (cfg && cfg.apiKey && cfg.projectId) {
+        localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    }
+  } catch (e) { console.warn('Invalid #fb hash:', e); }
+})();
+
+/* ==================== DATE & TIME UTILITIES ==================== */
+function parseIsoNoon(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d, 12, 0, 0);
+}
+function toIsoDate(dt) {
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, '0');
+  const d = String(dt.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+function addDaysIso(iso, days) {
+  const dt = parseIsoNoon(iso);
+  dt.setDate(dt.getDate() + days);
+  return toIsoDate(dt);
+}
+function fmtDateDMY(iso) {
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+}
+function getWeekDays(startIso) {
+  const arr = [];
+  for (let i = 0; i < 7; i++) {
+    const iso = addDaysIso(startIso, i);
+    const dt = parseIsoNoon(iso);
+    arr.push({
+      iso,
+      dow: dt.getDay(),
+      shortName: DAY_NAMES_SHORT[dt.getDay()],
+      fullName: DAY_NAMES_FULL[dt.getDay()],
+      dayNum: iso.split('-')[2]
+    });
+  }
+  return arr;
+}
+function fmt12h(mins) {
+  if (mins === null || mins === undefined || Number.isNaN(mins)) return '';
+  const m = ((Math.round(mins) % 1440) + 1440) % 1440;
+  const h24 = Math.floor(m / 60);
+  const min = m % 60;
+  const ampm = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  return `${h12}:${String(min).padStart(2, '0')} ${ampm}`;
+}
+function calcShiftMinutes(inMin, outMin, breakMin = 0) {
+  if (inMin === null || inMin === undefined || outMin === null || outMin === undefined) return null;
+  let diff = outMin - inMin;
+  if (diff <= 0) diff += 1440; // Soporta cierre después de medianoche (ej. 12:00 PM -> 12:30 AM)
+  diff = Math.max(0, diff - (Number(breakMin) || 0));
+  return diff;
+}
+function fmtHrsMins(totalMins, compact = false) {
+  const m = Math.max(0, Math.round(totalMins || 0));
+  const hrs = Math.floor(m / 60);
+  const mins = m % 60;
+  if (compact) return `${hrs}h ${String(mins).padStart(2, '0')}m`;
+  return `${hrs} hrs y ${String(mins).padStart(2, '0')} min`;
+}
+function fmtMoney(amount) {
+  if (!isOwner) return '••••';
+  const val = Number(amount || 0);
+  return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function calcTenure(hireIso) {
+  if (!hireIso) return 'Sin fecha';
+  const start = parseIsoNoon(hireIso);
+  const now = new Date();
+  if (isNaN(start.getTime())) return hireIso;
+  let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+  if (months < 1) {
+    const days = Math.max(0, Math.floor((now - start) / 86400000));
+    return `${days} días`;
+  }
+  if (months < 12) return `${months} ${months === 1 ? 'mes' : 'meses'}`;
+  const yrs = Math.floor(months / 12);
+  const rem = months % 12;
+  return rem > 0 ? `${yrs}a ${rem}m` : `${yrs} ${yrs === 1 ? 'año' : 'años'}`;
+}
+
+/* ==================== PERSISTENCE & UNDO ==================== */
+function takeSnapshotForUndo() {
+  undoSnapshot = JSON.stringify({
+    employees: state.employees,
+    weeksIndex: state.weeksIndex,
+    weeks: state.weeks,
+    activeWeekId: state.activeWeekId,
+    selectedDayIso: state.selectedDayIso
+  });
+}
+
+function saveState(mutatedWeekId = null, toastText = null, allowUndo = false) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  renderAll();
+  if (toastText) showToast(toastText, allowUndo);
+  syncToCloud(mutatedWeekId);
+}
+
+function showToast(msg, allowUndo = false) {
+  const bar = document.getElementById('toastBar');
+  document.getElementById('toastMsg').textContent = msg;
+  document.getElementById('toastUndoBtn').style.display = (allowUndo && undoSnapshot) ? 'inline-block' : 'none';
+  bar.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { bar.classList.remove('show'); }, 5500);
+}
+
+function performUndo() {
+  if (!undoSnapshot) return;
+  const prev = JSON.parse(undoSnapshot);
+  state.employees = prev.employees;
+  state.weeksIndex = prev.weeksIndex;
+  state.weeks = prev.weeks;
+  state.activeWeekId = prev.activeWeekId;
+  state.selectedDayIso = prev.selectedDayIso;
+  undoSnapshot = null;
+  document.getElementById('toastBar').classList.remove('show');
+  saveState(state.activeWeekId, 'Cambio deshecho ✓', false);
+}
+
+/* ==================== CALCULATIONS PER WEEK ==================== */
+function getActiveWeek() {
+  if (!state.weeks[state.activeWeekId]) {
+    const firstId = state.weeksIndex[state.weeksIndex.length - 1]?.id;
+    state.activeWeekId = firstId;
+  }
+  return state.weeks[state.activeWeekId];
+}
+
+function getVisibleEmployeesForWeek(week) {
+  return state.employees.filter(emp => {
+    if (emp.active) return true;
+    // Mostrar empleados retirados en semanas pasadas donde sí tuvieron horas registradas
+    for (const dayObj of Object.values(week.shifts || {})) {
+      if (dayObj && dayObj[emp.id] && (dayObj[emp.id].inMin !== null || dayObj[emp.id].outMin !== null)) {
+        return true;
+      }
+    }
+    return false;
+  });
+}
+
+function getEmpRateForWeek(emp, week) {
+  if (week && week.rates && week.rates[emp.id] !== undefined) {
+    return Number(week.rates[emp.id]);
+  }
+  return Number(emp.rate || 0);
+}
+
+function computeEmployeeWeekStats(emp, week) {
+  const rate = getEmpRateForWeek(emp, week);
+  const days = getWeekDays(week.startDate);
+  let totalMins = 0;
+  const pendingDays = [];
+  const dailyBreakdown = [];
+
+  for (const d of days) {
+    const sh = week.shifts?.[d.iso]?.[emp.id];
+    if (!sh || (sh.inMin === null && sh.outMin === null)) {
+      dailyBreakdown.push({ ...d, status: 'none', mins: 0, sh: null });
+    } else if (sh.inMin !== null && sh.outMin !== null) {
+      const mins = calcShiftMinutes(sh.inMin, sh.outMin, sh.breakMin || 0);
+      totalMins += mins;
+      dailyBreakdown.push({ ...d, status: 'ok', mins, sh });
+    } else {
+      pendingDays.push(d);
+      dailyBreakdown.push({ ...d, status: 'pend', mins: 0, sh });
+    }
+  }
+
+  const basePay = Math.round(((totalMins / 60) * rate) * 100) / 100;
+  const adj = week.adjustments?.[emp.id] || { bonus: 0, deduction: 0, note: '', paid: false, method: 'Efectivo' };
+  const netPay = Math.round((basePay + Number(adj.bonus || 0) - Number(adj.deduction || 0)) * 100) / 100;
+
+  return { rate, totalMins, basePay, adj, netPay, pendingDays, dailyBreakdown };
+}
+
+/* ==================== WEEK NAVIGATION ==================== */
+function sortWeeksIndex() {
+  state.weeksIndex.sort((a, b) => a.startDate.localeCompare(b.startDate));
+}
+
+function ensureSelectedDayInWeek(week) {
+  const days = getWeekDays(week.startDate).map(d => d.iso);
+  if (!days.includes(state.selectedDayIso)) {
+    const todayIso = toIsoDate(new Date());
+    state.selectedDayIso = days.includes(todayIso) ? todayIso : days[0];
+  }
+}
+
+function stepWeek(dir) {
+  sortWeeksIndex();
+  const idx = state.weeksIndex.findIndex(w => w.id === state.activeWeekId);
+  const nextIdx = idx + dir;
+  if (nextIdx < 0 || nextIdx >= state.weeksIndex.length) {
+    showToast(dir < 0 ? 'No hay semanas anteriores registradas' : 'Usa "+ Nueva semana" para abrir la siguiente');
+    return;
+  }
+  state.activeWeekId = state.weeksIndex[nextIdx].id;
+  ensureSelectedDayInWeek(getActiveWeek());
+  subscribeActiveWeekCloud();
+  renderAll();
+}
+
+function goCurrentWeek() {
+  sortWeeksIndex();
+  const todayIso = toIsoDate(new Date());
+  const match = state.weeksIndex.find(w => todayIso >= w.startDate && todayIso <= w.endDate);
+  state.activeWeekId = match ? match.id : state.weeksIndex[state.weeksIndex.length - 1].id;
+  ensureSelectedDayInWeek(getActiveWeek());
+  subscribeActiveWeekCloud();
+  renderAll();
+}
+
+function createNewWeek() {
+  takeSnapshotForUndo();
+  sortWeeksIndex();
+  const lastWeek = state.weeksIndex[state.weeksIndex.length - 1];
+  const newStart = addDaysIso(lastWeek.startDate, 7);
+  const newEnd = addDaysIso(newStart, 6);
+  if (state.weeks[newStart]) {
+    state.activeWeekId = newStart;
+    ensureSelectedDayInWeek(state.weeks[newStart]);
+    renderAll();
+    return;
+  }
+  const ratesSnap = {};
+  state.employees.filter(e => e.active).forEach(e => { ratesSnap[e.id] = Number(e.rate); });
+  const newWeek = {
+    id: newStart,
+    startDate: newStart,
+    endDate: newEnd,
+    rates: ratesSnap,
+    shifts: {},
+    adjustments: {}
+  };
+  state.weeks[newStart] = newWeek;
+  state.weeksIndex.push({ id: newStart, startDate: newStart, endDate: newEnd });
+  state.activeWeekId = newStart;
+  state.selectedDayIso = newStart;
+  subscribeActiveWeekCloud();
+  saveState(newStart, `Nueva semana ${fmtDateDMY(newStart)} creada`, true);
+}
+
+function isWeekCompletelyEmpty(week) {
+  for (const dayObj of Object.values(week.shifts || {})) {
+    for (const sh of Object.values(dayObj || {})) {
+      if (sh && (sh.inMin !== null || sh.outMin !== null)) return false;
+    }
+  }
+  return true;
+}
+
+function deleteCurrentWeekIfEmpty() {
+  if (state.weeksIndex.length <= 1) return;
+  const wk = getActiveWeek();
+  if (!isWeekCompletelyEmpty(wk)) {
+    showToast('Solo se pueden borrar semanas sin horas registradas');
+    return;
+  }
+  takeSnapshotForUndo();
+  const delId = wk.id;
+  delete state.weeks[delId];
+  state.weeksIndex = state.weeksIndex.filter(w => w.id !== delId);
+  sortWeeksIndex();
+  state.activeWeekId = state.weeksIndex[state.weeksIndex.length - 1].id;
+  ensureSelectedDayInWeek(getActiveWeek());
+  deleteWeekInCloud(delId);
+  saveState(null, 'Semana vacía eliminada', true);
+}
+
+/* ==================== OWNER / MANAGER PIN MODE ==================== */
+function toggleOwnerMode() {
+  if (isOwner) {
+    isOwner = false;
+    sessionStorage.setItem(ROLE_KEY, 'false');
+    renderAll();
+    showToast('Modo Encargado activo (Pagos ocultos)');
+  } else {
+    openPinModal();
+  }
+}
+
+function openPinModal() {
+  const html = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">🔒 Desbloquear Modo Dueño</div>
+      <button class="close-x" onclick="closeModal()">✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">Ingresa tu PIN de 4 dígitos para ver tarifas, pagos acumulados y administrar empleados.</p>
+    <input id="pinInputField" type="password" inputmode="numeric" maxlength="8" class="inp" placeholder="PIN (Inicial: 1234)" style="font-size:20px;text-align:center;letter-spacing:0.25em;font-weight:800;margin-bottom:12px;" onkeydown="if(event.key==='Enter') verifyPinSubmit()" />
+    <button class="btn-block" onclick="verifyPinSubmit()">Desbloquear</button>
+  `;
+  openModal(html);
+  setTimeout(() => document.getElementById('pinInputField')?.focus(), 80);
+}
+
+function verifyPinSubmit() {
+  const val = (document.getElementById('pinInputField')?.value || '').trim();
+  const target = String(state.settings?.ownerPin || '1234');
+  if (val === target) {
+    isOwner = true;
+    sessionStorage.setItem(ROLE_KEY, 'true');
+    closeModal();
+    renderAll();
+    showToast('Modo Dueño activado ✓');
+  } else {
+    showToast('PIN incorrecto');
+  }
+}
+
+/* ==================== FAST 12-HOUR AM/PM TIME PICKER ==================== */
+let pickerCtx = null; // { mode: 'single'|'group', empId, field: 'inMin'|'outMin', hour12, minute, ampm }
+
+function openTimePicker(empId, field) {
+  const wk = getActiveWeek();
+  const emp = state.employees.find(e => e.id === empId);
+  const sh = wk.shifts?.[state.selectedDayIso]?.[empId] || { inMin: null, outMin: null, breakMin: 0 };
+  const currentVal = sh[field];
+
+  let h12 = field === 'inMin' ? 12 : 9;
+  let min = 0;
+  let ampm = 'PM';
+  if (currentVal !== null && currentVal !== undefined) {
+    const h24 = Math.floor(currentVal / 60);
+    min = currentVal % 60;
+    ampm = h24 >= 12 ? 'PM' : 'AM';
+    h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+  }
+
+  pickerCtx = { mode: 'single', empId, field, h12, min, ampm };
+  renderTimePickerModal(emp.name, field === 'inMin' ? 'Entrada' : 'Salida', currentVal !== null);
+}
+
+function openGroupOutPicker() {
+  pickerCtx = { mode: 'group', empId: null, field: 'outMin', h12: 9, min: 0, ampm: 'PM' };
+  renderTimePickerModal('Todo el equipo con entrada abierta', 'Salida grupal', false);
+}
+
+function renderTimePickerModal(titleName, labelType, hasExisting) {
+  const isEntry = pickerCtx.field === 'inMin';
+  const presets = isEntry
+    ? [
+        { lbl: '10:00 AM', m: 600 }, { lbl: '10:30 AM', m: 630 }, { lbl: '11:00 AM', m: 660 },
+        { lbl: '11:30 AM', m: 690 }, { lbl: '12:00 PM', m: 720 }, { lbl: '12:30 PM', m: 750 },
+        { lbl: '1:00 PM',  m: 780 }, { lbl: '2:00 PM',  m: 840 }, { lbl: '4:00 PM',  m: 960 }
+      ]
+    : [
+        { lbl: '8:00 PM',  m: 1200 }, { lbl: '8:30 PM',  m: 1230 }, { lbl: '9:00 PM',  m: 1260 },
+        { lbl: '9:15 PM',  m: 1275 }, { lbl: '9:30 PM',  m: 1290 }, { lbl: '10:00 PM', m: 1320 },
+        { lbl: '10:30 PM', m: 1350 }, { lbl: '11:00 PM', m: 1380 }, { lbl: '12:00 AM', m: 0 }
+      ];
+
+  const now = new Date();
+  const nowMins = now.getHours() * 60 + now.getMinutes();
+
+  const hoursOpts = [12,1,2,3,4,5,6,7,8,9,10,11].map(h =>
+    `<option value="${h}" ${pickerCtx.h12 === h ? 'selected' : ''}>${h}</option>`
+  ).join('');
+
+  const minsOpts = Array.from({length: 60}, (_, i) =>
+    `<option value="${i}" ${pickerCtx.min === i ? 'selected' : ''}>:${String(i).padStart(2,'0')}</option>`
+  ).join('');
+
+  const html = `
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div>
+        <div style="font-size:11.5px;font-weight:800;color:var(--brand);text-transform:uppercase;">${labelType} · ${fmtDateDMY(state.selectedDayIso)}</div>
+        <div class="sheet-title">${titleName}</div>
+      </div>
+      <button class="close-x" onclick="closeModal()">✕</button>
+    </div>
+
+    <button class="now-btn" onclick="applyPickedMinutes(${nowMins})">
+      ⚡ Usar hora actual (${fmt12h(nowMins)})
+    </button>
+
+    <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">TOQUE RÁPIDO (SE GUARDA AL INSTANTE)</div>
+    <div class="preset-grid">
+      ${presets.map(p => `<button class="preset-chip" onclick="applyPickedMinutes(${p.m})">${p.lbl}</button>`).join('')}
+    </div>
+
+    <div class="custom-time-box">
+      <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:7px;">HORA EXACTA PERSONALIZADA</div>
+      <div class="custom-row">
+        <select id="custHour" class="inp" style="font-weight:800;font-size:17px;" onchange="pickerCtx.h12=Number(this.value)">${hoursOpts}</select>
+        <select id="custMin" class="inp" style="font-weight:800;font-size:17px;" onchange="pickerCtx.min=Number(this.value)">${minsOpts}</select>
+        <div class="ampm-toggle">
+          <button id="btnAM" class="ampm-btn ${pickerCtx.ampm==='AM'?'active':''}" onclick="setCustomAmPm('AM')">AM</button>
+          <button id="btnPM" class="ampm-btn ${pickerCtx.ampm==='PM'?'active':''}" onclick="setCustomAmPm('PM')">PM</button>
+        </div>
+      </div>
+      <button class="btn-block" style="margin-top:10px;" onclick="applyCustomTime()">Confirmar hora exacta</button>
+    </div>
+
+    ${hasExisting ? `<button class="btn-block secondary" style="color:var(--red);border-color:#fecaca;background:var(--red-soft);" onclick="applyPickedMinutes(null)">Borrar ${labelType.toLowerCase()}</button>` : ''}
+  `;
+  openModal(html);
+}
+
+function setCustomAmPm(val) {
+  pickerCtx.ampm = val;
+  document.getElementById('btnAM').classList.toggle('active', val === 'AM');
+  document.getElementById('btnPM').classList.toggle('active', val === 'PM');
+}
+
+function applyCustomTime() {
+  const h12 = Number(document.getElementById('custHour').value);
+  const min = Number(document.getElementById('custMin').value);
+  let h24 = h12 % 12;
+  if (pickerCtx.ampm === 'PM') h24 += 12;
+  applyPickedMinutes(h24 * 60 + min);
+}
+
+function applyPickedMinutes(mins) {
+  if (!pickerCtx) return;
+  takeSnapshotForUndo();
+  const wk = getActiveWeek();
+  if (!wk.shifts[state.selectedDayIso]) wk.shifts[state.selectedDayIso] = {};
+
+  if (pickerCtx.mode === 'group') {
+    let count = 0;
+    const emps = getVisibleEmployeesForWeek(wk);
+    emps.forEach(emp => {
+      const cur = wk.shifts[state.selectedDayIso][emp.id];
+      if (cur && cur.inMin !== null && cur.outMin === null) {
+        cur.outMin = mins;
+        count++;
+      }
+    });
+    closeModal();
+    saveState(wk.id, `Salida ${fmt12h(mins)} aplicada a ${count} personas`, true);
+    return;
+  }
+
+  const empId = pickerCtx.empId;
+  const emp = state.employees.find(e => e.id === empId);
+  if (!wk.shifts[state.selectedDayIso][empId]) {
+    wk.shifts[state.selectedDayIso][empId] = { inMin: null, outMin: null, breakMin: 0 };
+  }
+  wk.shifts[state.selectedDayIso][empId][pickerCtx.field] = mins;
+  closeModal();
+
+  const actionLbl = mins === null
+    ? `Horario borrado (${emp.name})`
+    : `${pickerCtx.field === 'inMin' ? 'Entrada' : 'Salida'} de ${emp.name}: ${fmt12h(mins)}`;
+  saveState(wk.id, actionLbl, true);
+}
+
+function cycleBreak(empId) {
+  const wk = getActiveWeek();
+  const sh = wk.shifts?.[state.selectedDayIso]?.[empId];
+  if (!sh || (sh.inMin === null && sh.outMin === null)) {
+    showToast('Registra primero la entrada para descontar descanso');
+    return;
+  }
+  takeSnapshotForUndo();
+  const steps = [0, 15, 30, 45, 60];
+  const idx = steps.indexOf(Number(sh.breakMin || 0));
+  const next = steps[(idx + 1) % steps.length];
+  sh.breakMin = next;
+  const emp = state.employees.find(e => e.id === empId);
+  saveState(wk.id, next === 0 ? `Sin descuento de break (${emp.name})` : `Break -${next} min (${emp.name})`, true);
+}
+
+/* ==================== RENDER UI ==================== */
+function switchTab(tab, scrollToCloud = false) {
+  activeTab = tab;
+  document.getElementById('tab-hours').style.display   = tab === 'hours'   ? 'block' : 'none';
+  document.getElementById('tab-summary').style.display = tab === 'summary' ? 'block' : 'none';
+  document.getElementById('tab-staff').style.display   = tab === 'staff'   ? 'block' : 'none';
+  document.getElementById('weekHeaderSection').style.display = tab === 'staff' ? 'none' : 'block';
+
+  ['hours', 'summary', 'staff'].forEach(t => {
+    document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+  });
+  renderAll();
+  if (scrollToCloud) {
+    setTimeout(() => document.getElementById('cloudConfigCard')?.scrollIntoView({ behavior: 'smooth' }), 60);
+  }
+}
+
+function renderAll() {
+  // Top role badge
+  const roleBtn = document.getElementById('roleBtn');
+  roleBtn.classList.toggle('owner-on', isOwner);
+  document.getElementById('roleIcon').textContent = isOwner ? '🔓' : '🔒';
+  document.getElementById('roleTxt').textContent  = isOwner ? 'Dueño' : 'Encargado';
+
+  const wk = getActiveWeek();
+  ensureSelectedDayInWeek(wk);
+
+  // Week header
+  sortWeeksIndex();
+  const todayIso = toIsoDate(new Date());
+  const isCurrent = (todayIso >= wk.startDate && todayIso <= wk.endDate) || (wk.id === state.weeksIndex[state.weeksIndex.length - 1].id);
+  document.getElementById('weekStatusBadge').textContent = isCurrent ? 'SEMANA ACTIVA' : 'HISTORIAL';
+  document.getElementById('weekRangeTxt').textContent = `${fmtDateDMY(wk.startDate)} — ${fmtDateDMY(wk.endDate)}`;
+  document.getElementById('weekSubTxt').textContent = `Jueves a miércoles · Semana ${state.weeksIndex.findIndex(w => w.id === wk.id) + 1} de ${state.weeksIndex.length}`;
+
+  const delBtn = document.getElementById('deleteEmptyWeekBtn');
+  delBtn.style.display = (isOwner && state.weeksIndex.length > 1 && isWeekCompletelyEmpty(wk)) ? 'inline-block' : 'none';
+
+  if (activeTab === 'hours') renderHoursTab(wk);
+  if (activeTab === 'summary') renderSummaryTab(wk);
+  if (activeTab === 'staff') renderStaffTab(wk);
+}
+
+function renderHoursTab(wk) {
+  const days = getWeekDays(wk.startDate);
+  const emps = getVisibleEmployeesForWeek(wk);
+
+  // 7-day strip with status dots
+  const stripHtml = days.map(d => {
+    let anyLogged = false;
+    let anyPend = false;
+    emps.forEach(emp => {
+      const sh = wk.shifts?.[d.iso]?.[emp.id];
+      if (sh && (sh.inMin !== null || sh.outMin !== null)) {
+        anyLogged = true;
+        if (sh.inMin === null || sh.outMin === null) anyPend = true;
+      }
+    });
+    const dotClass = !anyLogged ? 'none' : (anyPend ? 'pend' : 'ok');
+    const activeCls = d.iso === state.selectedDayIso ? 'active' : '';
+    return `
+      <button class="day-tab ${activeCls}" onclick="selectDay('${d.iso}')">
+        <span class="d-name">${d.shortName}</span>
+        <span class="d-num">${d.dayNum}</span>
+        <span class="d-dot ${dotClass}"></span>
+      </button>
+    `;
+  }).join('');
+  document.getElementById('dayStrip').innerHTML = stripHtml;
+
+  const selDayObj = days.find(d => d.iso === state.selectedDayIso) || days[0];
+  document.getElementById('selectedDayTitle').textContent = `${selDayObj.fullName} ${fmtDateDMY(selDayObj.iso)}`;
+
+  let openCount = 0;
+  emps.forEach(emp => {
+    const sh = wk.shifts?.[selDayObj.iso]?.[emp.id];
+    if (sh && sh.inMin !== null && sh.outMin === null) openCount++;
+  });
+  document.getElementById('selectedDaySub').textContent = openCount > 0
+    ? `${openCount} ${openCount === 1 ? 'salida pendiente' : 'salidas pendientes'} hoy`
+    : 'Toca Entrada o Salida · Formato 12h AM/PM';
+
+  const grpBtn = document.getElementById('groupOutBtn');
+  if (openCount > 0) {
+    grpBtn.style.display = 'inline-block';
+    grpBtn.textContent = `Salida grupal (${openCount})`;
+  } else {
+    grpBtn.style.display = 'none';
+  }
+
+  // Employee cards
+  const cardsHtml = emps.map(emp => {
+    const sh = wk.shifts?.[selDayObj.iso]?.[emp.id] || { inMin: null, outMin: null, breakMin: 0 };
+    const stats = computeEmployeeWeekStats(emp, wk);
+    const hasIn = sh.inMin !== null && sh.inMin !== undefined;
+    const hasOut = sh.outMin !== null && sh.outMin !== undefined;
+    const isPend = (hasIn && !hasOut) || (!hasIn && hasOut);
+
+    let chipHtml = `<span class="status-chip empty">Sin turno</span>`;
+    if (hasIn && hasOut) {
+      const dayMins = calcShiftMinutes(sh.inMin, sh.outMin, sh.breakMin || 0);
+      chipHtml = `<span class="status-chip ok">${fmtHrsMins(dayMins, true)}</span>`;
+    } else if (isPend) {
+      chipHtml = `<span class="status-chip pend">Salida pendiente</span>`;
+    }
+
+    const brk = Number(sh.breakMin || 0);
+
+    return `
+      <div class="emp-card ${isPend ? 'has-pending' : ''}">
+        <div class="emp-head">
+          <div>
+            <div class="emp-name">${escapeHtml(emp.name)}</div>
+            <div class="emp-role">${escapeHtml(emp.role)}${isOwner ? ` · $${stats.rate.toFixed(2)}/hr` : ''}</div>
+          </div>
+          ${chipHtml}
+        </div>
+
+        <div class="time-grid">
+          <button class="time-box ${hasIn ? 'set' : 'empty'}" onclick="openTimePicker('${emp.id}', 'inMin')">
+            <span class="t-lbl">Entrada</span>
+            <span class="t-val">${hasIn ? fmt12h(sh.inMin) : '+ Entrada'}</span>
+          </button>
+          <button class="time-box ${hasOut ? 'set' : (hasIn ? 'pending-out' : 'empty')}" onclick="openTimePicker('${emp.id}', 'outMin')">
+            <span class="t-lbl">Salida</span>
+            <span class="t-val">${hasOut ? fmt12h(sh.outMin) : '+ Salida'}</span>
+          </button>
+        </div>
+
+        <div class="emp-foot">
+          <button class="break-pill ${brk > 0 ? 'active' : ''}" onclick="cycleBreak('${emp.id}')">
+            ${brk > 0 ? `Break: -${brk}m` : 'Break: 0m'}
+          </button>
+          <div class="wk-accum">
+            Semana: <strong>${fmtHrsMins(stats.totalMins)}</strong>
+            <span class="wk-pay">${fmtMoney(stats.netPay)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('empShiftList').innerHTML = cardsHtml || `<div class="card">No hay empleados activos. Agrégalos en la pestaña Empleados.</div>`;
+}
+
+function selectDay(iso) {
+  state.selectedDayIso = iso;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  renderAll();
+}
+
+function renderSummaryTab(wk) {
+  const container = document.getElementById('summaryContainer');
+  const emps = getVisibleEmployeesForWeek(wk);
+  const allStats = emps.map(emp => ({ emp, stats: computeEmployeeWeekStats(emp, wk) }));
+
+  let totalWeekMins = 0;
+  let totalNetPay = 0;
+  let paidCount = 0;
+  const pendingItems = [];
+
+  allStats.forEach(({ emp, stats }) => {
+    totalWeekMins += stats.totalMins;
+    totalNetPay += stats.netPay;
+    if (stats.adj.paid) paidCount++;
+    stats.pendingDays.forEach(d => pendingItems.push({ empName: emp.name, dayIso: d.iso, label: `${emp.name} (${d.shortName} ${d.dayNum})` }));
+  });
+
+  const warnHtml = pendingItems.length > 0 ? `
+    <div class="warn-box">
+      <div>⚠️ <strong>Hay ${pendingItems.length} ${pendingItems.length===1?'turno incompleto':'turnos incompletos'}</strong> (no se suman al pago hasta registrar salida):</div>
+      <div>
+        ${pendingItems.map(p => `<span class="warn-chip" onclick="jumpToDay('${p.dayIso}')">${escapeHtml(p.label)} →</span>`).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  if (!isOwner) {
+    container.innerHTML = `
+      ${warnHtml}
+      <div class="card">
+        <h2 class="card-title">🔒 Resumen de pagos protegido</h2>
+        <p class="card-sub">Estás en Modo Encargado. Puedes revisar las horas acumuladas del equipo, pero los montos en dólares requieren el PIN de Dueño.</p>
+        ${allStats.map(({ emp, stats }) => `
+          <div style="display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:14px;">
+            <strong>${escapeHtml(emp.name)}</strong>
+            <span>${fmtHrsMins(stats.totalMins)}</span>
+          </div>
+        `).join('')}
+        <button class="btn-block" style="margin-top:12px;" onclick="openPinModal()">Desbloquear Modo Dueño</button>
+      </div>
+    `;
+    return;
+  }
+
+  const empBreakdownHtml = allStats.map(({ emp, stats }) => {
+    const miniDays = stats.dailyBreakdown
+      .filter(d => d.status !== 'none')
+      .map(d => d.status === 'ok'
+        ? `<span class="mini-d">${d.shortName} ${d.dayNum}: ${fmtHrsMins(d.mins, true)}</span>`
+        : `<span class="mini-d pend" onclick="jumpToDay('${d.iso}')">${d.shortName} ${d.dayNum}: Pendiente</span>`
+      ).join('') || `<span class="mini-d">Sin turnos registrados</span>`;
+
+    return `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+          <div>
+            <div style="font-size:16.5px;font-weight:800;">${escapeHtml(emp.name)}</div>
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(emp.role)} · $${stats.rate.toFixed(2)}/hr</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:19px;font-weight:800;color:var(--brand-dark);">${fmtMoney(stats.netPay)}</div>
+            <div style="font-size:12px;color:var(--muted);font-weight:700;">${fmtHrsMins(stats.totalMins)}</div>
+          </div>
+        </div>
+
+        <div class="mini-days">${miniDays}</div>
+
+        <div class="adj-row">
+          <div>
+            <label class="field-lbl">Bono / Extra (+$)</label>
+            <input type="number" step="0.01" class="inp" value="${stats.adj.bonus || ''}" placeholder="0.00" onchange="updateAdjustment('${emp.id}', 'bonus', this.value)" />
+          </div>
+          <div>
+            <label class="field-lbl">Adelanto / Desc. (-$)</label>
+            <input type="number" step="0.01" class="inp" value="${stats.adj.deduction || ''}" placeholder="0.00" onchange="updateAdjustment('${emp.id}', 'deduction', this.value)" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;margin-top:10px;">
+          <button class="btn-sm ${stats.adj.paid ? 'primary' : ''}" onclick="togglePaid('${emp.id}')">
+            ${stats.adj.paid ? '✓ Pagado' : 'Marcar Pagado'}
+          </button>
+          <select class="inp" style="width:auto;padding:7px 9px;font-size:13px;font-weight:700;" onchange="updateAdjustment('${emp.id}', 'method', this.value)">
+            ${['Efectivo', 'Zelle', 'Cheque', 'Transferencia'].map(m => `<option value="${m}" ${stats.adj.method===m?'selected':''}>${m}</option>`).join('')}
+          </select>
+          <button class="btn-sm" onclick="copyIndividualReceipt('${emp.id}')">📋 Recibo</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    ${warnHtml}
+    <div class="card">
+      <h2 class="card-title">Corte Semanal de Nómina</h2>
+      <p class="card-sub">Semana ${fmtDateDMY(wk.startDate)} al ${fmtDateDMY(wk.endDate)}</p>
+      <div class="summary-kpi">
+        <div class="kpi-box highlight">
+          <div class="kpi-lbl">Total a Pagar</div>
+          <div class="kpi-val">${fmtMoney(totalNetPay)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-lbl">Horas Completas</div>
+          <div class="kpi-val" style="font-size:17px;">${fmtHrsMins(totalWeekMins, true)}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Pagados: ${paidCount} de ${allStats.length}</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+        <button class="btn-sm primary" onclick="copyWhatsAppSummary()">📲 Copiar WhatsApp</button>
+        <button class="btn-sm" onclick="exportWeekCSV()">📊 Excel (.CSV)</button>
+      </div>
+    </div>
+    ${empBreakdownHtml}
+  `;
+}
+
+function jumpToDay(iso) {
+  state.selectedDayIso = iso;
+  switchTab('hours');
+}
+
+function updateAdjustment(empId, field, rawVal) {
+  const wk = getActiveWeek();
+  if (!wk.adjustments) wk.adjustments = {};
+  if (!wk.adjustments[empId]) wk.adjustments[empId] = { bonus: 0, deduction: 0, note: '', paid: false, method: 'Efectivo' };
+  if (field === 'bonus' || field === 'deduction') {
+    wk.adjustments[empId][field] = Math.max(0, Number(rawVal) || 0);
+  } else {
+    wk.adjustments[empId][field] = rawVal;
+  }
+  saveState(wk.id, 'Ajuste actualizado');
+}
+
+function togglePaid(empId) {
+  const wk = getActiveWeek();
+  if (!wk.adjustments) wk.adjustments = {};
+  if (!wk.adjustments[empId]) wk.adjustments[empId] = { bonus: 0, deduction: 0, note: '', paid: false, method: 'Efectivo' };
+  wk.adjustments[empId].paid = !wk.adjustments[empId].paid;
+  saveState(wk.id, wk.adjustments[empId].paid ? 'Marcado como Pagado ✓' : 'Marcado como Pendiente');
+}
+
+function copyWhatsAppSummary() {
+  const wk = getActiveWeek();
+  const emps = getVisibleEmployeesForWeek(wk);
+  let total = 0;
+  const lines = [
+    `*MARISCOS LA COSTA SINALOA*`,
+    `📋 *Corte de Nómina:* ${fmtDateDMY(wk.startDate)} — ${fmtDateDMY(wk.endDate)}`,
+    `--------------------------------`
+  ];
+  emps.forEach(emp => {
+    const st = computeEmployeeWeekStats(emp, wk);
+    total += st.netPay;
+    const pend = st.pendingDays.length > 0 ? ` ⚠️(${st.pendingDays.length} pend.)` : '';
+    const status = st.adj.paid ? `✅ ${st.adj.method}` : `⏳ Pendiente`;
+    lines.push(`• *${emp.name}*: ${fmtHrsMins(st.totalMins, true)} → *$${st.netPay.toFixed(2)}* [${status}]${pend}`);
+  });
+  lines.push(`--------------------------------`);
+  lines.push(`💰 *TOTAL NÓMINA: $${total.toFixed(2)}*`);
+  copyTextToClipboard(lines.join('\n'), 'Resumen copiado para WhatsApp ✓');
+}
+
+function copyIndividualReceipt(empId) {
+  const wk = getActiveWeek();
+  const emp = state.employees.find(e => e.id === empId);
+  const st = computeEmployeeWeekStats(emp, wk);
+  const lines = [
+    `*MARISCOS LA COSTA SINALOA*`,
+    `👤 *Comprobante de Horas:* ${emp.name}`,
+    `📅 *Semana:* ${fmtDateDMY(wk.startDate)} — ${fmtDateDMY(wk.endDate)}`,
+    `--------------------------------`
+  ];
+  st.dailyBreakdown.forEach(d => {
+    if (d.status === 'ok') {
+      const brkTxt = d.sh.breakMin ? ` (-${d.sh.breakMin}m break)` : '';
+      lines.push(`• ${d.shortName} ${d.dayNum}: ${fmt12h(d.sh.inMin)} a ${fmt12h(d.sh.outMin)}${brkTxt} = *${fmtHrsMins(d.mins, true)}*`);
+    } else if (d.status === 'pend') {
+      lines.push(`• ${d.shortName} ${d.dayNum}: Horario pendiente de cerrar`);
+    }
+  });
+  lines.push(`--------------------------------`);
+  lines.push(`⏱️ *Total Horas:* ${fmtHrsMins(st.totalMins)}`);
+  lines.push(`💵 *Tarifa:* $${st.rate.toFixed(2)}/hr → Base: $${st.basePay.toFixed(2)}`);
+  if (st.adj.bonus > 0) lines.push(`➕ *Bono/Extra:* +$${Number(st.adj.bonus).toFixed(2)}`);
+  if (st.adj.deduction > 0) lines.push(`➖ *Adelanto/Desc.:* -$${Number(st.adj.deduction).toFixed(2)}`);
+  lines.push(`✅ *TOTAL A PAGAR: $${st.netPay.toFixed(2)}*`);
+  copyTextToClipboard(lines.join('\n'), `Recibo de ${emp.name} copiado ✓`);
+}
+
+function copyTextToClipboard(text, msg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+  } else {
+    fallbackCopy(text, msg);
+  }
+}
+function fallbackCopy(text, msg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  ta.remove();
+  showToast(msg);
+}
+
+function exportWeekCSV() {
+  const wk = getActiveWeek();
+  const emps = getVisibleEmployeesForWeek(wk);
+  const days = getWeekDays(wk.startDate);
+  const header = ['Empleado', 'Puesto', 'Tarifa_Hora', ...days.map(d => `${d.shortName}_${d.dayNum}`), 'Total_Horas', 'Pago_Base', 'Bono', 'Descuento', 'Total_Neto', 'Estado', 'Metodo'];
+  const rows = [header];
+
+  emps.forEach(emp => {
+    const st = computeEmployeeWeekStats(emp, wk);
+    const dayCols = st.dailyBreakdown.map(d => {
+      if (d.status === 'ok') return `${fmt12h(d.sh.inMin)}-${fmt12h(d.sh.outMin)} (${(d.mins/60).toFixed(2)}h)`;
+      if (d.status === 'pend') return 'PENDIENTE';
+      return '';
+    });
+    rows.push([
+      emp.name,
+      emp.role,
+      st.rate.toFixed(2),
+      ...dayCols,
+      (st.totalMins / 60).toFixed(2),
+      st.basePay.toFixed(2),
+      Number(st.adj.bonus || 0).toFixed(2),
+      Number(st.adj.deduction || 0).toFixed(2),
+      st.netPay.toFixed(2),
+      st.adj.paid ? 'PAGADO' : 'PENDIENTE',
+      st.adj.method || 'Efectivo'
+    ]);
+  });
+
+  const csvContent = '\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Nomina_Mariscos_La_Costa_${wk.startDate}_al_${wk.endDate}.csv`;
+  a.click();
+  showToast('Archivo Excel (.CSV) descargado ✓');
+}
+
+/* ==================== TAB 3: EMPLOYEES, PIN & FIREBASE CLOUD ==================== */
+function renderStaffTab(wk) {
+  const container = document.getElementById('staffContainer');
+  const activeEmps = state.employees.filter(e => e.active);
+  const retiredEmps = state.employees.filter(e => !e.active);
+
+  const fbCfg = getSavedFirebaseConfig();
+  const cloudConnected = Boolean(fbState.db && fbState.user);
+
+  const cloudCardHtml = `
+    <div id="cloudConfigCard" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 class="card-title">☁️ Sincronización en la Nube (Firebase)</h2>
+        <span class="status-chip ${cloudConnected ? 'ok' : 'empty'}">
+          ${cloudConnected ? 'En vivo ✓' : (fbCfg ? 'Falta iniciar sesión' : 'Modo Local')}
+        </span>
+      </div>
+      <p class="card-sub">
+        Conecta tu base de datos gratuita de Google Firebase Firestore para respaldar más de 150 años de historial y sincronizar al instante entre tu iPhone, tu PC y el encargado.
+      </p>
+
+      ${!fbCfg ? `
+        <label class="field-lbl">Pega aquí el bloque firebaseConfig de tu consola de Firebase:</label>
+        <textarea id="fbConfigPaste" rows="4" class="inp" style="font-family:monospace;font-size:12px;" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };'></textarea>
+        <button class="btn-block" style="margin-top:8px;" onclick="saveFirebaseConfigFromUI()">Guardar configuración Firebase</button>
+      ` : `
+        <div style="font-size:12.5px;background:#f8fafc;padding:9px 10px;border-radius:10px;border:1px solid var(--line);margin-bottom:10px;">
+          Proyecto vinculado: <strong>${escapeHtml(fbCfg.projectId)}</strong>
+        </div>
+        ${!fbState.user ? `
+          <div class="adj-row" style="margin-bottom:8px;">
+            <div>
+              <label class="field-lbl">Correo (Firebase Auth)</label>
+              <input id="fbEmailInp" type="email" class="inp" placeholder="admin@lacosta.com" />
+            </div>
+            <div>
+              <label class="field-lbl">Contraseña</label>
+              <input id="fbPassInp" type="password" class="inp" placeholder="••••••••" />
+            </div>
+          </div>
+          <button class="btn-block" onclick="signInFirebaseFromUI()">Iniciar sesión y sincronizar</button>
+        ` : `
+          <div style="font-size:13px;color:var(--green);font-weight:700;margin-bottom:10px;">
+            ✓ Sesión activa como ${escapeHtml(fbState.user.email)} (Se mantiene abierta en tu iPhone)
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="btn-sm primary" onclick="pushAllLocalToCloud()">⬆️ Subir todo a Nube</button>
+            <button class="btn-sm" onclick="copyDeviceLinkWithFirebase()">🔗 Link para otro iPhone</button>
+          </div>
+          <button class="btn-sm" style="margin-top:8px;width:100%;" onclick="signOutFirebase()">Cerrar sesión de nube</button>
+        `}
+        ${isOwner ? `<button class="btn-sm danger-soft" style="margin-top:8px;width:100%;" onclick="clearFirebaseConfig()">Cambiar proyecto Firebase</button>` : ''}
+      `}
+    </div>
+  `;
+
+  if (!isOwner) {
+    container.innerHTML = `
+      <div class="card">
+        <h2 class="card-title">🔒 Administración bloqueada</h2>
+        <p class="card-sub">Desbloquea el Modo Dueño con tu PIN para agregar empleados, cambiar tarifas por hora o modificar ajustes.</p>
+        <button class="btn-block" onclick="openPinModal()">Ingresar PIN de Dueño</button>
+      </div>
+      ${cloudCardHtml}
+    `;
+    return;
+  }
+
+  const empRows = activeEmps.map(emp => {
+    const curRate = getEmpRateForWeek(emp, wk);
+    return `
+      <div style="padding:11px 0;border-top:1px solid var(--line);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:16px;font-weight:800;">${escapeHtml(emp.name)}</div>
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(emp.role)} · Antigüedad: ${calcTenure(emp.hireDate)}</div>
+          </div>
+          <div style="font-size:16px;font-weight:800;color:var(--brand);">$${curRate.toFixed(2)}/hr</div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button class="btn-sm" onclick="openEditEmployeeModal('${emp.id}')">Cambiar pago / Datos</button>
+          <button class="btn-sm danger-soft" onclick="retireEmployee('${emp.id}')">Retirar</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const retiredRows = retiredEmps.length > 0 ? `
+    <div class="card">
+      <h3 class="card-title" style="font-size:14.5px;">Empleados retirados (Historial conservado)</h3>
+      ${retiredEmps.map(emp => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;">
+          <span><strong>${escapeHtml(emp.name)}</strong> · ${escapeHtml(emp.role)}</span>
+          <button class="btn-sm" style="flex:0 0 auto;" onclick="reactivateEmployee('${emp.id}')">Reactivar</button>
+        </div>
+      `).join('')}
+    </div>
+  ` : '';
+
+  container.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div>
+          <h2 class="card-title">Equipo Activo (${activeEmps.length})</h2>
+          <p class="card-sub" style="margin:0;">Sin límite de empleados · Historial protegido por semana</p>
+        </div>
+        <button class="btn-sm primary" style="flex:0 0 auto;padding:9px 12px;" onclick="openAddEmployeeModal()">+ Agregar</button>
+      </div>
+      ${empRows || '<p style="font-size:13px;color:var(--muted);">Agrega tu primer empleado arriba.</p>'}
+    </div>
+
+    ${retiredRows}
+
+    ${cloudCardHtml}
+
+    <div class="card">
+      <h2 class="card-title">🔐 Seguridad y Respaldo</h2>
+      <div style="display:flex;gap:8px;align-items:flex-end;margin-top:8px;">
+        <div style="flex:1;">
+          <label class="field-lbl">Cambiar PIN de Dueño (Actual: ${escapeHtml(state.settings.ownerPin)})</label>
+          <input id="newPinInp" type="text" inputmode="numeric" maxlength="8" class="inp" placeholder="Nuevo PIN de 4 dígitos" />
+        </div>
+        <button class="btn-sm primary" style="flex:0 0 auto;padding:10px 14px;" onclick="saveNewPin()">Guardar PIN</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+        <button class="btn-sm" onclick="downloadJsonBackup()">💾 Descargar Respaldo</button>
+        <label class="btn-sm" style="cursor:pointer;">
+          📂 Cargar Respaldo
+          <input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" />
+        </label>
+      </div>
+    </div>
+  `;
+}
+
+function openAddEmployeeModal() {
+  const today = toIsoDate(new Date());
+  openModal(`
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">+ Agregar empleado</div>
+      <button class="close-x" onclick="closeModal()">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div>
+        <label class="field-lbl">Nombre completo</label>
+        <input id="empNameInp" class="inp" placeholder="Ej. Juan Pérez" />
+      </div>
+      <div>
+        <label class="field-lbl">Puesto / Área</label>
+        <input id="empRoleInp" class="inp" placeholder="Ej. Cocina / Ayudante / Cajera" value="Ayudante" />
+      </div>
+      <div class="adj-row" style="margin:0;">
+        <div>
+          <label class="field-lbl">Pago por hora ($ USD)</label>
+          <input id="empRateInp" type="number" step="0.25" class="inp" placeholder="10.00" value="10.00" />
+        </div>
+        <div>
+          <label class="field-lbl">Fecha de ingreso</label>
+          <input id="empHireInp" type="date" class="inp" value="${today}" />
+        </div>
+      </div>
+      <button class="btn-block" style="margin-top:6px;" onclick="submitNewEmployee()">Guardar empleado</button>
+    </div>
+  `);
+  setTimeout(() => document.getElementById('empNameInp')?.focus(), 80);
+}
+
+function submitNewEmployee() {
+  const name = (document.getElementById('empNameInp')?.value || '').trim();
+  const role = (document.getElementById('empRoleInp')?.value || 'General').trim();
+  const rate = Math.max(0, Number(document.getElementById('empRateInp')?.value) || 0);
+  const hireDate = document.getElementById('empHireInp')?.value || toIsoDate(new Date());
+  if (!name) { showToast('Escribe el nombre del empleado'); return; }
+
+  takeSnapshotForUndo();
+  const id = 'emp_' + Date.now().toString(36);
+  state.employees.push({ id, name, role, rate, hireDate, active: true });
+  const wk = getActiveWeek();
+  if (!wk.rates) wk.rates = {};
+  wk.rates[id] = rate;
+  closeModal();
+  saveState(wk.id, `${name} agregado al equipo ✓`, true);
+}
+
+function openEditEmployeeModal(empId) {
+  const emp = state.employees.find(e => e.id === empId);
+  const wk = getActiveWeek();
+  const curRate = getEmpRateForWeek(emp, wk);
+  openModal(`
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div class="sheet-title">Editar · ${escapeHtml(emp.name)}</div>
+      <button class="close-x" onclick="closeModal()">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div>
+        <label class="field-lbl">Nombre</label>
+        <input id="editNameInp" class="inp" value="${escapeHtml(emp.name)}" />
+      </div>
+      <div>
+        <label class="field-lbl">Puesto</label>
+        <input id="editRoleInp" class="inp" value="${escapeHtml(emp.role)}" />
+      </div>
+      <div class="adj-row" style="margin:0;">
+        <div>
+          <label class="field-lbl">Pago por hora ($ USD)</label>
+          <input id="editRateInp" type="number" step="0.25" class="inp" value="${curRate}" />
+        </div>
+        <div>
+          <label class="field-lbl">Fecha de ingreso</label>
+          <input id="editHireInp" type="date" class="inp" value="${emp.hireDate || '2026-01-01'}" />
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:0;">Nota: Cambiar la tarifa actualiza la semana seleccionada (${fmtDateDMY(wk.startDate)}) y las futuras, sin alterar semanas anteriores cerradas.</p>
+      <button class="btn-block" onclick="submitEditEmployee('${emp.id}')">Guardar cambios</button>
+    </div>
+  `);
+}
+
+function submitEditEmployee(empId) {
+  const emp = state.employees.find(e => e.id === empId);
+  if (!emp) return;
+  const name = (document.getElementById('editNameInp')?.value || '').trim();
+  const role = (document.getElementById('editRoleInp')?.value || '').trim();
+  const rate = Math.max(0, Number(document.getElementById('editRateInp')?.value) || 0);
+  const hireDate = document.getElementById('editHireInp')?.value || emp.hireDate;
+  if (!name) return;
+
+  takeSnapshotForUndo();
+  emp.name = name;
+  emp.role = role;
+  emp.rate = rate;
+  emp.hireDate = hireDate;
+  const wk = getActiveWeek();
+  if (!wk.rates) wk.rates = {};
+  wk.rates[empId] = rate;
+  closeModal();
+  saveState(wk.id, `Datos de ${name} actualizados ✓`, true);
+}
+
+function retireEmployee(empId) {
+  const emp = state.employees.find(e => e.id === empId);
+  if (!emp) return;
+  takeSnapshotForUndo();
+  emp.active = false;
+  saveState(null, `${emp.name} retirado (historial conservado)`, true);
+}
+
+function reactivateEmployee(empId) {
+  const emp = state.employees.find(e => e.id === empId);
+  if (!emp) return;
+  takeSnapshotForUndo();
+  emp.active = true;
+  const wk = getActiveWeek();
+  if (!wk.rates) wk.rates = {};
+  if (wk.rates[empId] === undefined) wk.rates[empId] = emp.rate;
+  saveState(wk.id, `${emp.name} reactivado ✓`, true);
+}
+
+function saveNewPin() {
+  const val = (document.getElementById('newPinInp')?.value || '').trim();
+  if (val.length < 4) { showToast('El PIN debe tener al menos 4 dígitos'); return; }
+  state.settings.ownerPin = val;
+  localStorage.setItem('mariscos_lcs_lock_default', 'locked');
+  saveState(null, 'Nuevo PIN guardado ✓');
+}
+
+function downloadJsonBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Respaldo_Nomina_La_Costa_${toIsoDate(new Date())}.json`;
+  a.click();
+  showToast('Respaldo descargado ✓');
+}
+
+function importJsonBackup(ev) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (parsed && parsed.employees && parsed.weeks) {
+        takeSnapshotForUndo();
+        state = parsed;
+        saveState(state.activeWeekId, 'Respaldo restaurado ✓', true);
+      } else {
+        showToast('Archivo JSON inválido');
+      }
+    } catch (e) { showToast('Error al leer respaldo'); }
+  };
+  reader.readAsText(file);
+}
+
+/* ==================== MODAL HELPERS ==================== */
+function openModal(innerHtml) {
+  document.getElementById('modalContent').innerHTML = innerHtml;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+
+/* ==================== FIREBASE CLOUD SYNC (MODULAR SDK v10.14.1) ==================== */
+const fbState = {
+  sdk: null,
+  app: null,
+  auth: null,
+  db: null,
+  user: null,
+  unsubMeta: null,
+  unsubWeek: null,
+  isApplyingRemote: false
+};
+
+function getSavedFirebaseConfig() {
+  if (window.PRECONFIGURED_FIREBASE && window.PRECONFIGURED_FIREBASE.apiKey) {
+    return window.PRECONFIGURED_FIREBASE;
+  }
+  try {
+    const raw = localStorage.getItem(FB_CFG_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function parseFirebaseSnippet(rawText) {
+  const keys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
+  const out = {};
+  keys.forEach(k => {
+    const rx = new RegExp(k + '\\s*:\\s*["\']([^"\']+)["\']');
+    const m = rawText.match(rx);
+    if (m) out[k] = m[1].trim();
+  });
+  if (out.apiKey && out.projectId) return out;
+  const parsed = JSON.parse(rawText);
+  if (parsed.apiKey && parsed.projectId) return parsed;
+  throw new Error('Configuración incompleta');
+}
+
+async function saveFirebaseConfigFromUI() {
+  const txt = (document.getElementById('fbConfigPaste')?.value || '').trim();
+  if (!txt) { showToast('Pega primero tu bloque firebaseConfig'); return; }
+  try {
+    const cfg = parseFirebaseSnippet(txt);
+    localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
+    showToast('Firebase vinculado. Ahora inicia sesión.');
+    await initFirebaseIfConfigured();
+    renderAll();
+  } catch (e) {
+    showToast('No se detectó apiKey y projectId en el texto pegado');
+  }
+}
+
+function clearFirebaseConfig() {
+  if (fbState.unsubMeta) fbState.unsubMeta();
+  if (fbState.unsubWeek) fbState.unsubWeek();
+  localStorage.removeItem(FB_CFG_KEY);
+  fbState.user = null;
+  fbState.db = null;
+  updateCloudBadge('Local', false);
+  renderAll();
+}
+
+function updateCloudBadge(label, ok) {
+  document.getElementById('cloudTxt').textContent = label;
+  document.getElementById('cloudBadgeBtn').classList.toggle('cloud-ok', Boolean(ok));
+}
+
+async function loadFirebaseModules() {
+  if (fbState.sdk) return fbState.sdk;
+  const [appMod, authMod, fsMod] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
+    import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
+  ]);
+  fbState.sdk = { ...appMod, ...authMod, ...fsMod };
+  return fbState.sdk;
+}
+
+async function initFirebaseIfConfigured() {
+  const cfg = getSavedFirebaseConfig();
+  if (!cfg) {
+    updateCloudBadge('Local', false);
+    return;
+  }
+  try {
+    updateCloudBadge('Conectando...', false);
+    const sdk = await loadFirebaseModules();
+    const existing = sdk.getApps();
+    fbState.app = existing.length ? existing[0] : sdk.initializeApp(cfg);
+    fbState.auth = sdk.getAuth(fbState.app);
+    fbState.db = sdk.getFirestore(fbState.app);
+
+    sdk.onAuthStateChanged(fbState.auth, (user) => {
+      fbState.user = user || null;
+      if (user) {
+        updateCloudBadge('Nube ✓', true);
+        startCloudListeners();
+      } else {
+        updateCloudBadge('Iniciar sesión', false);
+      }
+      if (activeTab === 'staff') renderAll();
+    });
+  } catch (e) {
+    console.warn('Firebase offline o pendiente:', e);
+    updateCloudBadge('Offline', false);
+  }
+}
+
+async function signInFirebaseFromUI() {
+  const email = (document.getElementById('fbEmailInp')?.value || '').trim();
+  const pass  = (document.getElementById('fbPassInp')?.value || '').trim();
+  if (!email || !pass) { showToast('Ingresa correo y contraseña'); return; }
+  try {
+    if (!fbState.auth) await initFirebaseIfConfigured();
+    await fbState.sdk.signInWithEmailAndPassword(fbState.auth, email, pass);
+    showToast('Conectado a Firebase en tiempo real ✓');
+  } catch (e) {
+    showToast('Error de acceso: verifica usuario/clave en Firebase Auth');
+  }
+}
+
+async function signOutFirebase() {
+  if (fbState.auth && fbState.sdk) {
+    await fbState.sdk.signOut(fbState.auth);
+    showToast('Sesión de nube cerrada');
+  }
+}
+
+function startCloudListeners() {
+  if (!fbState.db || !fbState.user || !fbState.sdk) return;
+  const { doc, onSnapshot } = fbState.sdk;
+  if (fbState.unsubMeta) fbState.unsubMeta();
+
+  fbState.unsubMeta = onSnapshot(doc(fbState.db, 'mariscos_nomina_meta', 'config'), (snap) => {
+    if (!snap.exists()) {
+      // Primera vez en la nube: subir datos semilla actuales automáticamente
+      pushAllLocalToCloud(true);
+      return;
+    }
+    const data = snap.data();
+    fbState.isApplyingRemote = true;
+    if (data.employees) state.employees = data.employees;
+    if (data.weeksIndex && data.weeksIndex.length) state.weeksIndex = data.weeksIndex;
+    if (data.settings) state.settings = { ...state.settings, ...data.settings };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    fbState.isApplyingRemote = false;
+    renderAll();
+  });
+
+  subscribeActiveWeekCloud();
+}
+
+function subscribeActiveWeekCloud() {
+  if (!fbState.db || !fbState.user || !fbState.sdk) return;
+  const { doc, onSnapshot } = fbState.sdk;
+  if (fbState.unsubWeek) fbState.unsubWeek();
+  const wkId = state.activeWeekId;
+
+  fbState.unsubWeek = onSnapshot(doc(fbState.db, 'mariscos_nomina_weeks', wkId), (snap) => {
+    if (!snap.exists()) return;
+    const remoteWeek = snap.data();
+    fbState.isApplyingRemote = true;
+    state.weeks[wkId] = remoteWeek;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    fbState.isApplyingRemote = false;
+    renderAll();
+  });
+}
+
+async function syncToCloud(mutatedWeekId) {
+  if (!fbState.db || !fbState.user || !fbState.sdk || fbState.isApplyingRemote) return;
+  const { doc, setDoc } = fbState.sdk;
+  try {
+    updateCloudBadge('Guardando...', true);
+    await setDoc(doc(fbState.db, 'mariscos_nomina_meta', 'config'), {
+      employees: state.employees,
+      weeksIndex: state.weeksIndex,
+      settings: state.settings,
+      updatedAt: Date.now()
+    }, { merge: true });
+
+    if (mutatedWeekId && state.weeks[mutatedWeekId]) {
+      await setDoc(doc(fbState.db, 'mariscos_nomina_weeks', mutatedWeekId), state.weeks[mutatedWeekId]);
+    }
+    updateCloudBadge('Nube ✓', true);
+  } catch (e) {
+    console.warn('Sync retry pending:', e);
+    updateCloudBadge('Pendiente', false);
+  }
+}
+
+async function pushAllLocalToCloud(silent = false) {
+  if (!fbState.db || !fbState.user || !fbState.sdk) return;
+  const { doc, setDoc } = fbState.sdk;
+  try {
+    await setDoc(doc(fbState.db, 'mariscos_nomina_meta', 'config'), {
+      employees: state.employees,
+      weeksIndex: state.weeksIndex,
+      settings: state.settings,
+      updatedAt: Date.now()
+    });
+    for (const [wkId, wkObj] of Object.entries(state.weeks)) {
+      await setDoc(doc(fbState.db, 'mariscos_nomina_weeks', wkId), wkObj);
+    }
+    updateCloudBadge('Nube ✓', true);
+    if (!silent) showToast('Todas las semanas sincronizadas en Firebase ✓');
+  } catch (e) {
+    if (!silent) showToast('Error al subir: revisa las reglas de Firestore');
+  }
+}
+
+async function deleteWeekInCloud(wkId) {
+  if (!fbState.db || !fbState.user || !fbState.sdk) return;
+  try {
+    await fbState.sdk.deleteDoc(fbState.sdk.doc(fbState.db, 'mariscos_nomina_weeks', wkId));
+  } catch (e) { console.warn(e); }
+}
+
+function copyDeviceLinkWithFirebase() {
+  const cfg = getSavedFirebaseConfig();
+  if (!cfg) return;
+  const encoded = encodeURIComponent(btoa(JSON.stringify(cfg)));
+  const url = `${location.origin}${location.pathname}#fb=${encoded}`;
+  copyTextToClipboard(url, 'Enlace copiado · Ábrelo en tu iPhone en Safari ✓');
+}
+
+/* ==================== BOOTSTRAP & SERVICE WORKER ==================== */
+renderAll();
+initFirebaseIfConfigured();
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
